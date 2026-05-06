@@ -9,7 +9,7 @@
       "item": "minecraft:leather"
     },
     "t": {
-      "item": "minecraft:soul_lantern"
+      "item": "minecraft:lantern"
     }
   },
   "pattern": [
@@ -18,7 +18,8 @@
     "i"
   ],
   "result": {
-    "item": "trinketlantern:carry_soul_lantern"
+    "count": 1,
+    "id": "trinketlantern:carry_lantern"
   },
   "show_notification": true
 }

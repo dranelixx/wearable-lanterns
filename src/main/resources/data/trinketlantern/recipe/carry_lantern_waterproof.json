@@ -9,7 +9,7 @@
       "item": "minecraft:iron_nugget"
     },
     "t": {
-      "item": "trinketlantern:carry_soul_lantern"
+      "item": "trinketlantern:carry_lantern"
     }
   },
   "pattern": [
@@ -18,7 +18,8 @@
     "igi"
   ],
   "result": {
-    "item": "trinketlantern:carry_soul_lantern_waterproof"
+    "count": 1,
+    "id": "trinketlantern:carry_lantern_waterproof"
   },
   "show_notification": true
 }

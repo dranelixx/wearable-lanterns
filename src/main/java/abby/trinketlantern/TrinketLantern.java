@@ -1,48 +1,56 @@
 package abby.trinketlantern;
 
-import dev.emi.trinkets.SurvivalTrinketSlot;
-import dev.emi.trinkets.api.SlotGroup;
-import dev.emi.trinkets.api.TrinketsApi;
-import dev.emi.trinkets.data.SlotLoader;
-import net.fabricmc.api.ModInitializer;
-
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import com.mojang.logging.LogUtils;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
-public class TrinketLantern implements ModInitializer {
-	// This logger is used to write text to the console and the log file.
-	// It is considered best practice to use your mod id as the logger's name.
-	// That way, it's clear which mod wrote info, warnings, and errors.
-    public static final Logger LOGGER = LoggerFactory.getLogger("trinketlantern");
+@Mod(TrinketLantern.MOD_ID)
+public class TrinketLantern {
+	public static final String MOD_ID = "trinketlantern";
+	public static final Logger LOGGER = LogUtils.getLogger();
 
+	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
 
-	public static final Item CARRY_LANTERN = new Item(new FabricItemSettings().maxCount(1));
-	public static final Item CARRY_SOUL_LANTERN = new Item(new FabricItemSettings().maxCount(1));
+	public static final DeferredItem<Item> CARRY_LANTERN = ITEMS.registerItem(
+			"carry_lantern",
+			Item::new,
+			new Item.Properties().stacksTo(1)
+	);
+	public static final DeferredItem<Item> CARRY_SOUL_LANTERN = ITEMS.registerItem(
+			"carry_soul_lantern",
+			Item::new,
+			new Item.Properties().stacksTo(1)
+	);
+	public static final DeferredItem<Item> CARRY_LANTERN_WATERPROOF = ITEMS.registerItem(
+			"carry_lantern_waterproof",
+			Item::new,
+			new Item.Properties().stacksTo(1)
+	);
+	public static final DeferredItem<Item> CARRY_SOUL_LANTERN_WATERPROOF = ITEMS.registerItem(
+			"carry_soul_lantern_waterproof",
+			Item::new,
+			new Item.Properties().stacksTo(1)
+	);
 
-	public static final Item CARRY_LANTERN_WATERPROOF = new Item(new FabricItemSettings().maxCount(1));
-	public static final Item CARRY_SOUL_LANTERN_WATERPROOF = new Item(new FabricItemSettings().maxCount(1));
+	public TrinketLantern(IEventBus modEventBus) {
+		ITEMS.register(modEventBus);
+		modEventBus.addListener(this::addCreative);
+	}
 
-	@Override
-	public void onInitialize() {
-		Registry.register(Registries.ITEM, new Identifier("trinketlantern", "carry_lantern"), CARRY_LANTERN);
-		Registry.register(Registries.ITEM, new Identifier("trinketlantern", "carry_soul_lantern"), CARRY_SOUL_LANTERN);
+	private void addCreative(BuildCreativeModeTabContentsEvent event) {
+		if (event.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) {
+			return;
+		}
 
-		Registry.register(Registries.ITEM, new Identifier("trinketlantern", "carry_lantern_waterproof"), CARRY_LANTERN_WATERPROOF);
-		Registry.register(Registries.ITEM, new Identifier("trinketlantern", "carry_soul_lantern_waterproof"), CARRY_SOUL_LANTERN_WATERPROOF);
-
-		ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(content -> {
-			content.add(CARRY_LANTERN);
-			content.add(CARRY_SOUL_LANTERN);
-
-			content.add(CARRY_LANTERN_WATERPROOF);
-			content.add(CARRY_SOUL_LANTERN_WATERPROOF);
-		});
+		event.accept(CARRY_LANTERN);
+		event.accept(CARRY_SOUL_LANTERN);
+		event.accept(CARRY_LANTERN_WATERPROOF);
+		event.accept(CARRY_SOUL_LANTERN_WATERPROOF);
 	}
 }

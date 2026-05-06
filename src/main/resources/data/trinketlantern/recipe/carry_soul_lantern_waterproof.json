@@ -2,23 +2,24 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
+    "g": {
+      "item": "minecraft:glass_pane"
+    },
     "i": {
       "item": "minecraft:iron_nugget"
     },
-    "l": {
-      "item": "minecraft:leather"
-    },
     "t": {
-      "item": "minecraft:lantern"
+      "item": "trinketlantern:carry_soul_lantern"
     }
   },
   "pattern": [
-    "l",
-    "t",
-    "i"
+    "igi",
+    "gtg",
+    "igi"
   ],
   "result": {
-    "item": "trinketlantern:carry_lantern"
+    "count": 1,
+    "id": "trinketlantern:carry_soul_lantern_waterproof"
   },
   "show_notification": true
 }
